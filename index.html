@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6E.CLUB - India's No. 1 Trusted Game</title>
+
+  <!-- ================================================= -->
+  <!-- PASTE YOUR META PIXEL CODE RIGHT BELOW THIS LINE  -->
+  <!-- ================================================= -->
+
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at top center, #065f46 0%, #022c22 55%, #01140f 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 16px 14px;
+      position: relative;
+    }
+
+    /* Floating Background Glow Particles */
+    .particles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(251,191,36,0.45), transparent 70%);
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) scale(0.6); opacity: 0; }
+      20% { opacity: 0.7; }
+      80% { opacity: 0.5; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    /* Top Badge */
+    .top-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fcd34d;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.18);
+    }
+
+    /* Main Center Area */
+    .main-card {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Circular Logo */
+    .logo-wrap {
+      width: 126px;
+      height: 126px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #f59e0b, #fde047, #ea580c);
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: logoGlow 3s ease-in-out infinite alternate;
+    }
+    @keyframes logoGlow {
+      from { box-shadow: 0 0 20px rgba(245, 158, 11, 0.45); }
+      to { box-shadow: 0 0 38px rgba(251, 191, 36, 0.85); }
+    }
+    .logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #022c22;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .logo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .logo-fallback {
+      display: none;
+      font-weight: 900;
+      font-size: 22px;
+      color: #fbbf24;
+      letter-spacing: 1px;
+    }
+
+    .brand-title {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #fde047, #f59e0b, #fb923c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: 13px;
+      color: #d1fae5;
+      opacity: 0.9;
+      margin-top: -6px;
+    }
+
+    /* Live Counter Box */
+    .counter-box {
+      width: 100%;
+      background: rgba(2, 44, 34, 0.82);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(8px);
+    }
+    .live-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #a7f3d0;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 4px;
+    }
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+      animation: pulseDot 1.2s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.55; }
+    }
+    .counter-value {
+      font-size: 31px;
+      font-weight: 900;
+      color: #fde047;
+      letter-spacing: 0.5px;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 16px rgba(251, 191, 36, 0.35);
+    }
+    .counter-note {
+      font-size: 11px;
+      color: #6ee7b7;
+      margin-top: 2px;
+    }
+
+    /* Trust Strip */
+    .trust-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+    .trust-item {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 8px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #ecfdf5;
+    }
+    .trust-item span {
+      display: block;
+      color: #fbbf24;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* CTA Button */
+    .cta-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 24px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0088cc, #00a8e8, #0088cc);
+      background-size: 200% auto;
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: 0.4px;
+      box-shadow: 0 8px 25px rgba(0, 136, 204, 0.55);
+      position: relative;
+      overflow: hidden;
+      animation: btnPulse 2s infinite;
+    }
+    .cta-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.45), transparent);
+      transform: skewX(-20deg);
+      animation: shimmer 2.6s infinite;
+    }
+    @keyframes shimmer {
+      0% { left: -75%; }
+      100% { left: 135%; }
+    }
+    @keyframes btnPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .cta-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: #ffffff;
+    }
+
+    /* Footer */
+    footer {
+      width: 100%;
+      font-size: 10.5px;
+      color: #a7f3d0;
+      line-height: 1.5;
+      opacity: 0.9;
+    }
+    .policy-links {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+    .policy-links button {
+      background: none;
+      border: none;
+      color: #6ee7b7;
+      font-size: 10.5px;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0;
+    }
+    .agency-credit {
+      color: #d1fae5;
+      font-size: 11px;
+    }
+    .agency-credit a {
+      color: #fbbf24;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .agency-credit a:hover {
+      text-decoration: underline;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-box {
+      background: #022c22;
+      border: 1px solid #10b981;
+      border-radius: 16px;
+      max-width: 380px;
+      width: 100%;
+      padding: 18px;
+      color: #ecfdf5;
+      text-align: left;
+      font-size: 12.5px;
+      line-height: 1.55;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    .modal-box h3 {
+      color: #fbbf24;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+    .modal-close {
+      margin-top: 12px;
+      width: 100%;
+      padding: 8px;
+      border: none;
+      border-radius: 8px;
+      background: #10b981;
+      color: #022c22;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Particles -->
+  <div class="particles" id="particles"></div>
+
+  <div class="container">
+    <!-- Top Badge -->
+    <div class="top-badge">
+      <span>★</span> India's No. 1 Trusted Game
+    </div>
+
+    <!-- Main Center Content -->
+    <div class="main-card">
+      <!-- Circular Logo -->
+      <div class="logo-wrap">
+        <div class="logo-inner">
+          <img src="logo.jpg" alt="6E.CLUB Logo" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';">
+          <div id="logoFallback" class="logo-fallback">6E.CLUB</div>
+        </div>
+      </div>
+
+      <div>
+        <h1 class="brand-title">6E.CLUB</h1>
+        <p class="brand-sub">Official Community & Live Updates</p>
+      </div>
+
+      <!-- Live Active Members Counter -->
+      <div class="counter-box">
+        <div class="live-header">
+          <span class="live-dot"></span> Active Members Online
+        </div>
+        <div class="counter-value" id="memberCounter">0</div>
+        <div class="counter-note" id="liveJoined">+ Live members joining right now</div>
+      </div>
+
+      <!-- Trust Badges -->
+      <div class="trust-row">
+        <div class="trust-item">
+          <span>24/7</span> Instant Support
+        </div>
+        <div class="trust-item">
+          <span>100%</span> Verified Channel
+        </div>
+        <div class="trust-item">
+          <span>18+</span> Community
+        </div>
+      </div>
+
+      <!-- Telegram CTA Button -->
+      <a href="https://t.me/+tD6kuVIwMcUxMTk1" target="_blank" rel="noopener noreferrer" class="cta-btn" id="telegramCta">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+        </svg>
+        Join Telegram Now
+      </a>
+    </div>
+
+    <!-- Footer & Agency Credit -->
+    <footer>
+      <div class="policy-links">
+        <button onclick="openModal('privacy')">Privacy Policy</button>
+        <button onclick="openModal('terms')">Terms & Conditions</button>
+        <button onclick="openModal('disclaimer')">Disclaimer (18+)</button>
+      </div>
+      <div class="agency-credit">
+        Landing Page Powered by <a href="https://t.me/SO4ADS" target="_blank" rel="noopener noreferrer">@SO4ADS</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Compliance Modal -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3 id="modalTitle">Policy</h3>
+      <p id="modalContent"></p>
+      <button class="modal-close" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // Floating background particles
+    const pContainer = document.getElementById('particles');
+    for (let i = 0; i < 16; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 14 + 6;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.animationDuration = (Math.random() * 10 + 8) + 's';
+      p.style.animationDelay = (Math.random() * 6) + 's';
+      pContainer.appendChild(p);
+    }
+
+    // Counter: 0 -> 1,00,00,000 rapidly, then live incremental growth (~40-50 in 30s)
+    const counterEl = document.getElementById('memberCounter');
+    const liveNoteEl = document.getElementById('liveJoined');
+    const targetInitial = 10000000;
+    let currentCount = 0;
+
+    function formatIndian(num) {
+      return num.toLocaleString('en-IN');
+    }
+
+    function animateInitialCount() {
+      const duration = 1800; // 1.8 seconds fast jump
+      const startTime = performance.now();
+
+      function step(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        // Ease-out curve
+        const eased = 1 - Math.pow(1 - progress, 3);
+        currentCount = Math.floor(eased * targetInitial);
+        counterEl.textContent = formatIndian(currentCount) + '+';
+
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          currentCount = targetInitial;
+          counterEl.textContent = formatIndian(currentCount) + '+';
+          startLiveGrowth();
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function startLiveGrowth() {
+      const addMembers = () => {
+        // Randomly adds 2 to 6 members every 2 to 3.5 seconds (~40-50 members in 30s)
+        const inc = Math.floor(Math.random() * 5) + 2;
+        currentCount += inc;
+        counterEl.textContent = formatIndian(currentCount) + '+';
+        liveNoteEl.textContent = `+${inc} new members just joined`;
+
+        const nextDelay = Math.floor(Math.random() * 1500) + 2000;
+        setTimeout(addMembers, nextDelay);
+      };
+      setTimeout(addMembers, 1800);
+    }
+
+    animateInitialCount();
+
+    // Track Telegram Button Click with Meta Pixel safely
+    document.getElementById('telegramCta').addEventListener('click', function () {
+      if (typeof fbq === 'function') {
+        fbq('track', 'Lead');
+      }
+    });
+
+    // Compliance Modals
+    const policies = {
+      privacy: {
+        title: 'Privacy Policy',
+        text: 'We respect your privacy. This landing page uses standard analytics (such as Meta Pixel) to measure page views and button clicks. We do not collect sensitive personal data directly on this page. Redirecting to Telegram is subject to Telegram’s own privacy policy.'
+      },
+      terms: {
+        title: 'Terms & Conditions',
+        text: 'By accessing this page and joining our Telegram community, you agree to follow community guidelines and comply with all applicable local laws. Users must be 18 years or older.'
+      },
+      disclaimer: {
+        title: 'Disclaimer (18+)',
+        text: 'This website is strictly for informational and community access purposes for users aged 18 and above. Online gaming involves financial risk and may be addictive. Please play responsibly and only participate where permitted by law in your region.'
+      }
+    };
+
+    function openModal(type) {
+      document.getElementById('modalTitle').textContent = policies[type].title;
+      document.getElementById('modalContent').textContent = policies[type].text;
+      document.getElementById('modalOverlay').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
